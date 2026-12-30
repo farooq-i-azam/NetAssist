@@ -1,0 +1,83 @@
+{
+  "get_network_interfaces": {
+    "status": "ok",
+    "data": {
+      "interfaces": [
+        {
+          "ifname": "eth0",
+          "operstate": "DOWN",
+          "flags": [
+            "UP",
+            "NO-CARRIER"
+          ],
+          "addr_info": []
+        }
+      ]
+    }
+  },
+  "get_routing_table": {
+    "status": "ok",
+    "data": {
+      "routes": []
+    }
+  },
+  "ping_host": {
+    "192.0.2.1": {
+      "status": "negative",
+      "data": {
+        "outcome": "link_down"
+      }
+    },
+    "198.51.100.20": {
+      "status": "negative",
+      "data": {
+        "outcome": "link_down"
+      }
+    },
+    "example.com": {
+      "status": "negative",
+      "data": {
+        "outcome": "no_address"
+      }
+    },
+    "192.0.2.25": {
+      "status": "negative",
+      "data": {
+        "outcome": "link_down"
+      }
+    }
+  },
+  "resolve_hostname": {
+    "example.com": {
+      "status": "negative",
+      "data": {
+        "addresses": [],
+        "outcome": "timeout"
+      }
+    },
+    "missing.example.com": {
+      "status": "negative",
+      "data": {
+        "addresses": [],
+        "outcome": "timeout"
+      }
+    }
+  },
+  "get_dns_configuration": {
+    "status": "ok",
+    "data": {
+      "source": "fixture",
+      "nameservers": []
+    }
+  },
+  "check_tcp_port": {
+    "example.com": {
+      "443": {
+        "status": "negative",
+        "data": {
+          "outcome": "no_address"
+        }
+      }
+    }
+  }
+}

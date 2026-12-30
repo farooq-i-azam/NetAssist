@@ -1,0 +1,12 @@
+{
+  "https": "data/stage6/service-unavailable.json",
+  "dns-incomplete": "data/stage5b/extension/manual-tests/dns.json",
+  "gateway-inspection": "data/stage5b/manual-tests/gateway-inspection.json",
+  "https-replay": "data/stage5b/final-patch/service.json",
+  "https-before-replay": "data/stage5b/extension/manual-tests/service.json",
+  "gemma-dns-stage5a": "data/stage5a/gemma-follow.json",
+  "qwen-dns-stage5a": "data/stage5a/qwen-follow.json",
+  "healthy": "data/stage7/experiments/healthy.json",
+  "disconnected": "data/stage7/experiments/disconnected.json",
+  "gemma-https": "data/stage7/experiments/gemma-https.json"
+}

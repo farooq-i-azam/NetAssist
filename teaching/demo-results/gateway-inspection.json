@@ -1,0 +1,814 @@
+{
+  "problem": "Is a default gateway configured?",
+  "task_type": "inspection",
+  "model": "gemma4:e4b",
+  "mode": "simulation",
+  "scenario": "missing_gateway",
+  "strategy": "direct",
+  "top_k": 3,
+  "context": 4096,
+  "max_tokens": 1024,
+  "llm_timeout": 600,
+  "temperature": 0.0,
+  "probe_timeout": null,
+  "max_investigations": 2,
+  "max_calls": 6,
+  "max_rounds": 3,
+  "tool_tokens": 512,
+  "allowed_tools": [
+    "get_routing_table"
+  ],
+  "counters": {
+    "investigations": 1,
+    "mcp_calls": 1,
+    "remaining_calls": 5,
+    "rejected": 0,
+    "agent_invocations": 4,
+    "retrievals": 1,
+    "llm_calls": 6,
+    "llm_limit": 18,
+    "nodes": [
+      "planning",
+      "diagnostic",
+      "knowledge",
+      "synthesis"
+    ]
+  },
+  "phase": "synthesis",
+  "objective": "Is a default gateway configured? get_routing_table",
+  "focus": null,
+  "routing": [
+    {
+      "action": "finish",
+      "reason": "The inspection was performed, and the available evidence does not confirm the presence of a default gateway.",
+      "request": {
+        "action": "finish",
+        "reason": "The inspection was performed, and the available evidence does not confirm the presence of a default gateway.",
+        "tool": null,
+        "host": null,
+        "port": null,
+        "retrieve": false,
+        "information": null
+      },
+      "valid": true,
+      "warning": null
+    }
+  ],
+  "plan": {
+    "model": "gemma4:e4b",
+    "task_type": "inspection",
+    "warnings": [],
+    "origin": "agent",
+    "status": "complete",
+    "errors": [],
+    "execution": {
+      "seconds": 24.875354632997187,
+      "llm_invocations": 1,
+      "invocations": [
+        {
+          "phase": "planning",
+          "model": "gemma4:e4b",
+          "seconds": 24.8737392090261,
+          "estimated_prompt_tokens": 487,
+          "context_limit": 4096,
+          "generation_limit": 1024,
+          "prompt_tokens": 88,
+          "generated_tokens": 82,
+          "load_seconds": 0.000999757,
+          "prompt_seconds": 4.318743,
+          "generation_seconds": 20.438942,
+          "generation_rate": 4.0119493464974845,
+          "done_reason": "stop",
+          "error": null,
+          "proposed_decision": null
+        }
+      ],
+      "evidence_delivery": [],
+      "trace": [
+        "Troubleshooting planning started",
+        "LLM planning",
+        "Planning finished (complete)"
+      ]
+    },
+    "problem": "Is a default gateway configured?",
+    "plan": {
+      "problem_description": "Is a default gateway configured?",
+      "hypotheses": [],
+      "diagnostic_objectives": [
+        "get_routing_table"
+      ],
+      "knowledge_objectives": [
+        "get_routing_table"
+      ],
+      "clarifications": [],
+      "limitations": []
+    }
+  },
+  "diagnostics": [
+    {
+      "model": "gemma4:e4b",
+      "task_type": "inspection",
+      "warnings": [],
+      "origin": "agent",
+      "status": "complete",
+      "errors": [],
+      "execution": {
+        "seconds": 38.00845585099887,
+        "llm_invocations": 3,
+        "invocations": [
+          {
+            "phase": "tool round 1",
+            "model": "gemma4:e4b",
+            "seconds": 8.13416344698635,
+            "estimated_prompt_tokens": 329,
+            "context_limit": 4096,
+            "generation_limit": 512,
+            "prompt_tokens": 128,
+            "generated_tokens": 11,
+            "load_seconds": 0.001040276,
+            "prompt_seconds": 6.189334,
+            "generation_seconds": 1.920433,
+            "generation_rate": 5.7278749115433865,
+            "done_reason": "stop",
+            "error": null,
+            "proposed_decision": null
+          },
+          {
+            "phase": "tool round 2",
+            "model": "gemma4:e4b",
+            "seconds": 6.341785689000972,
+            "estimated_prompt_tokens": 566,
+            "context_limit": 4096,
+            "generation_limit": 512,
+            "prompt_tokens": 227,
+            "generated_tokens": 2,
+            "load_seconds": 0.001152896,
+            "prompt_seconds": 5.608501,
+            "generation_seconds": 0.670844,
+            "generation_rate": 2.981319054802607,
+            "done_reason": "stop",
+            "error": null,
+            "proposed_decision": null
+          },
+          {
+            "phase": "diagnostic summary",
+            "model": "gemma4:e4b",
+            "seconds": 23.506211393978447,
+            "estimated_prompt_tokens": 582,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "prompt_tokens": 165,
+            "generated_tokens": 63,
+            "load_seconds": 0.000974814,
+            "prompt_seconds": 8.413401,
+            "generation_seconds": 15.077383,
+            "generation_rate": 4.178443964711914,
+            "done_reason": "stop",
+            "error": null,
+            "proposed_decision": null
+          }
+        ],
+        "evidence_delivery": [
+          {
+            "phase": "tool round 2",
+            "representation": "full",
+            "original_bytes": 210,
+            "model_bytes": 210,
+            "full_estimate": 566,
+            "estimated_prompt_tokens": 566,
+            "context_limit": 4096,
+            "generation_limit": 512,
+            "omitted_fields": []
+          },
+          {
+            "phase": "diagnostic summary",
+            "representation": "full",
+            "original_bytes": 210,
+            "model_bytes": 210,
+            "full_estimate": 582,
+            "estimated_prompt_tokens": 582,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "omitted_fields": []
+          }
+        ],
+        "trace": [
+          "Diagnostic Agent started",
+          "Discovered: get_routing_table",
+          "LLM tool round 1",
+          "get_routing_table: returned (E1)",
+          "tool round 2: full evidence 210 -> 210 bytes, estimated prompt 566 + 512 reserved / 4096",
+          "LLM tool round 2",
+          "diagnostic summary: full evidence 210 -> 210 bytes, estimated prompt 582 + 1024 reserved / 4096",
+          "LLM diagnostic summary",
+          "Diagnostic Agent finished (complete)"
+        ]
+      },
+      "objective": "Is a default gateway configured? get_routing_table",
+      "mode": "simulation",
+      "scenario": "missing_gateway",
+      "approved_targets": [],
+      "probe_timeout": null,
+      "tool_tokens": 512,
+      "allowed_tools": [
+        "get_routing_table"
+      ],
+      "requests": [
+        {
+          "name": "get_routing_table",
+          "arguments": {},
+          "status": "returned",
+          "evidence_id": "E1",
+          "error": null,
+          "seconds": 0.017463730997405946
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "observation": {
+            "tool": "get_routing_table",
+            "mode": "simulation",
+            "status": "ok",
+            "data": {
+              "routes": [
+                {
+                  "dst": "192.0.2.0/24",
+                  "dev": "eth0"
+                }
+              ]
+            },
+            "error": null,
+            "duration_ms": 0.0
+          },
+          "origin": "MCP diagnostic result"
+        }
+      ],
+      "attempted_calls": 1,
+      "successful_calls": 1,
+      "findings": {
+        "findings": [
+          {
+            "text": "A default gateway is not configured.",
+            "references": [
+              "E1"
+            ]
+          }
+        ],
+        "unresolved": [],
+        "next_steps": []
+      },
+      "interface_coverage": null,
+      "citations": {
+        "valid": [
+          "E1"
+        ],
+        "invalid": [],
+        "unsupported": [],
+        "note": "Reference checks establish label existence only. Review factual support separately."
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "model": "gemma4:e4b",
+      "task_type": "inspection",
+      "warnings": [],
+      "origin": "agent",
+      "status": "complete",
+      "errors": [],
+      "execution": {
+        "seconds": 121.7275030129822,
+        "llm_invocations": 1,
+        "invocations": [
+          {
+            "phase": "knowledge interpretation",
+            "model": "gemma4:e4b",
+            "seconds": 114.47800881700823,
+            "estimated_prompt_tokens": 1403,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "prompt_tokens": 604,
+            "generated_tokens": 259,
+            "load_seconds": 0.000848124,
+            "prompt_seconds": 32.14283,
+            "generation_seconds": 81.736562,
+            "generation_rate": 3.168716589767991,
+            "done_reason": "stop",
+            "error": null,
+            "proposed_decision": null
+          }
+        ],
+        "evidence_delivery": [
+          {
+            "phase": "knowledge interpretation",
+            "representation": "full",
+            "original_bytes": 210,
+            "model_bytes": 210,
+            "full_estimate": 1403,
+            "estimated_prompt_tokens": 1403,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "omitted_fields": []
+          }
+        ],
+        "trace": [
+          "Knowledge Agent started",
+          "Retrieved: S1=routing_troubleshooting:001:fe1aaa115577a444580c, S2=routing_troubleshooting:002:d64ad0c52c1c61527790, S3=routing_troubleshooting:004:78dee2d9534b896c5e66",
+          "knowledge interpretation: full evidence 210 -> 210 bytes, estimated prompt 1403 + 1024 reserved / 4096",
+          "LLM knowledge interpretation",
+          "Knowledge Agent finished (complete)"
+        ]
+      },
+      "question": "Is a default gateway configured? get routing table get_routing_table",
+      "diagnostic_context": "{\"mode\":\"simulation\",\"status\":\"complete\",\"evidence\":[{\"id\":\"E1\",\"observation\":{\"tool\":\"get_routing_table\",\"mode\":\"simulation\",\"status\":\"ok\",\"data\":{\"routes\":[{\"dst\":\"192.0.2.0/24\",\"dev\":\"eth0\"}]},\"error\":null,\"duration_ms\":0.0},\"origin\":\"MCP diagnostic result\"}],\"errors\":[]}",
+      "strategy": "direct",
+      "search_query": "Is a default gateway configured? get routing table get_routing_table",
+      "fallback": null,
+      "retrieval": {
+        "query": "Is a default gateway configured? get routing table get_routing_table",
+        "dimensions": 384,
+        "results": [
+          {
+            "rank": 1,
+            "id": "routing_troubleshooting:001:fe1aaa115577a444580c",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nThe operating system consults routing information when it sends an IP packet. A route associates a destination prefix with an output path, often including an interface and gateway. Connected routes typically allow on-link communication with addresses inside a configured prefix. A router provides forwarding to other networks. The default route is the broadest route, used when no more specific applicable destination prefix is selected.  \nFor example, a machine with 192.0.2.10/24 may have a connected route to 192.0.2.0/24. A gateway at 192.0.2.1 can provide a path toward other networks. If the client has a default route via that gateway, traffic to 198.51.100.20 may be sent to the gateway unless another routing rule selects a different path. These are documentation addresses. Longer destination prefixes generally take precedence within the applicable routing table, while policy routing may select a different table.",
+            "cosine_distance": 0.43831318616867065
+          },
+          {
+            "rank": 2,
+            "id": "routing_troubleshooting:002:d64ad0c52c1c61527790",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nNetAssist reads the main IPv4 routing table. The presence of an entry is evidence about configured routing information at the time of inspection. It does not demonstrate that a packet was forwarded successfully. An authorized manual ip route get operation may reveal which path the kernel selects for one particular destination. See ip-route(8).",
+            "cosine_distance": 0.5560154914855957
+          },
+          {
+            "rank": 3,
+            "id": "routing_troubleshooting:004:78dee2d9534b896c5e66",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Missing default gateway and external reachability",
+            "text": "Routing troubleshooting / Missing default gateway and external reachability\n\nInspecting reachability to an approved gateway can support the next-hop investigation, while comparing an approved remote address can isolate where symptoms differ. Remember that ICMP filtering can prevent responses even when a router forwards traffic. Treat an explicit no-route observation differently from an ordinary ICMP timeout.",
+            "cosine_distance": 0.557353675365448
+          }
+        ],
+        "embedding_seconds": 0.016318648995365947,
+        "search_seconds": 0.003626302001066506,
+        "total_seconds": 0.019974338996689767
+      },
+      "retrieval_attempted": true,
+      "sources": [
+        {
+          "id": "S1",
+          "chunk": {
+            "rank": 1,
+            "id": "routing_troubleshooting:001:fe1aaa115577a444580c",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nThe operating system consults routing information when it sends an IP packet. A route associates a destination prefix with an output path, often including an interface and gateway. Connected routes typically allow on-link communication with addresses inside a configured prefix. A router provides forwarding to other networks. The default route is the broadest route, used when no more specific applicable destination prefix is selected.  \nFor example, a machine with 192.0.2.10/24 may have a connected route to 192.0.2.0/24. A gateway at 192.0.2.1 can provide a path toward other networks. If the client has a default route via that gateway, traffic to 198.51.100.20 may be sent to the gateway unless another routing rule selects a different path. These are documentation addresses. Longer destination prefixes generally take precedence within the applicable routing table, while policy routing may select a different table.",
+            "cosine_distance": 0.43831318616867065
+          }
+        },
+        {
+          "id": "S2",
+          "chunk": {
+            "rank": 2,
+            "id": "routing_troubleshooting:002:d64ad0c52c1c61527790",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nNetAssist reads the main IPv4 routing table. The presence of an entry is evidence about configured routing information at the time of inspection. It does not demonstrate that a packet was forwarded successfully. An authorized manual ip route get operation may reveal which path the kernel selects for one particular destination. See ip-route(8).",
+            "cosine_distance": 0.5560154914855957
+          }
+        },
+        {
+          "id": "S3",
+          "chunk": {
+            "rank": 3,
+            "id": "routing_troubleshooting:004:78dee2d9534b896c5e66",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Missing default gateway and external reachability",
+            "text": "Routing troubleshooting / Missing default gateway and external reachability\n\nInspecting reachability to an approved gateway can support the next-hop investigation, while comparing an approved remote address can isolate where symptoms differ. Remember that ICMP filtering can prevent responses even when a router forwards traffic. Treat an explicit no-route observation differently from an ordinary ICMP timeout.",
+            "cosine_distance": 0.557353675365448
+          }
+        }
+      ],
+      "findings": {
+        "technical_findings": [
+          {
+            "text": "The presence of a route indicates configured routing information, but this does not confirm successful packet forwarding.",
+            "references": [
+              "S2"
+            ]
+          },
+          {
+            "text": "A default route serves as the broadest path selection mechanism, utilized when no more specific destination prefix matches.",
+            "references": [
+              "S1"
+            ]
+          },
+          {
+            "text": "Routing decisions involve associating a destination prefix with an output path, which may include an interface and a gateway.",
+            "references": [
+              "S1"
+            ]
+          }
+        ],
+        "possible_explanations": [
+          {
+            "text": "The current routing configuration only shows a specific route for a local network segment, which does not inherently confirm the presence of a path for traffic destined outside of that segment.",
+            "references": [
+              "S1"
+            ]
+          }
+        ],
+        "alternatives": [],
+        "follow_up": [],
+        "limitations": []
+      },
+      "citations": {
+        "valid": [
+          "S1",
+          "S2"
+        ],
+        "invalid": [],
+        "unsupported": [],
+        "note": "Reference checks establish label existence only. Review factual support separately."
+      }
+    }
+  ],
+  "reports": [
+    {
+      "model": "gemma4:e4b",
+      "task_type": "inspection",
+      "warnings": [],
+      "origin": "agent",
+      "status": "complete",
+      "errors": [],
+      "execution": {
+        "seconds": 136.02369470600388,
+        "llm_invocations": 1,
+        "invocations": [
+          {
+            "phase": "synthesis",
+            "model": "gemma4:e4b",
+            "seconds": 136.01565090799704,
+            "estimated_prompt_tokens": 1910,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "prompt_tokens": 666,
+            "generated_tokens": 335,
+            "load_seconds": 0.000962334,
+            "prompt_seconds": 38.654762,
+            "generation_seconds": 97.276132,
+            "generation_rate": 3.44380469404355,
+            "done_reason": "stop",
+            "error": null,
+            "proposed_decision": {
+              "action": "finish",
+              "reason": "The inspection was performed, and the available evidence does not confirm the presence of a default gateway."
+            }
+          }
+        ],
+        "evidence_delivery": [
+          {
+            "phase": "synthesis",
+            "representation": "full",
+            "original_bytes": 210,
+            "model_bytes": 210,
+            "full_estimate": 1910,
+            "estimated_prompt_tokens": 1910,
+            "context_limit": 4096,
+            "generation_limit": 1024,
+            "omitted_fields": []
+          }
+        ],
+        "trace": [
+          "Troubleshooting synthesis started",
+          "synthesis: full evidence 210 -> 210 bytes, estimated prompt 1910 + 1024 reserved / 4096",
+          "LLM synthesis",
+          "Synthesis finished (complete)"
+        ]
+      },
+      "problem": "Is a default gateway configured?",
+      "mode": "simulation",
+      "scenario": "missing_gateway",
+      "evidence": [
+        {
+          "id": "E1",
+          "observation": {
+            "tool": "get_routing_table",
+            "mode": "simulation",
+            "status": "ok",
+            "data": {
+              "routes": [
+                {
+                  "dst": "192.0.2.0/24",
+                  "dev": "eth0"
+                }
+              ]
+            },
+            "error": null,
+            "duration_ms": 0.0
+          },
+          "origin": "MCP diagnostic result"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "chunk": {
+            "rank": 1,
+            "id": "routing_troubleshooting:001:fe1aaa115577a444580c",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nThe operating system consults routing information when it sends an IP packet. A route associates a destination prefix with an output path, often including an interface and gateway. Connected routes typically allow on-link communication with addresses inside a configured prefix. A router provides forwarding to other networks. The default route is the broadest route, used when no more specific applicable destination prefix is selected.  \nFor example, a machine with 192.0.2.10/24 may have a connected route to 192.0.2.0/24. A gateway at 192.0.2.1 can provide a path toward other networks. If the client has a default route via that gateway, traffic to 198.51.100.20 may be sent to the gateway unless another routing rule selects a different path. These are documentation addresses. Longer destination prefixes generally take precedence within the applicable routing table, while policy routing may select a different table.",
+            "cosine_distance": 0.43831318616867065
+          }
+        },
+        {
+          "id": "S2",
+          "chunk": {
+            "rank": 2,
+            "id": "routing_troubleshooting:002:d64ad0c52c1c61527790",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Route selection and connected networks",
+            "text": "Routing troubleshooting / Route selection and connected networks\n\nNetAssist reads the main IPv4 routing table. The presence of an entry is evidence about configured routing information at the time of inspection. It does not demonstrate that a packet was forwarded successfully. An authorized manual ip route get operation may reveal which path the kernel selects for one particular destination. See ip-route(8).",
+            "cosine_distance": 0.5560154914855957
+          }
+        },
+        {
+          "id": "S3",
+          "chunk": {
+            "rank": 3,
+            "id": "routing_troubleshooting:004:78dee2d9534b896c5e66",
+            "source": "routing_troubleshooting.md",
+            "title": "Routing troubleshooting",
+            "section": "Missing default gateway and external reachability",
+            "text": "Routing troubleshooting / Missing default gateway and external reachability\n\nInspecting reachability to an approved gateway can support the next-hop investigation, while comparing an approved remote address can isolate where symptoms differ. Remember that ICMP filtering can prevent responses even when a router forwards traffic. Treat an explicit no-route observation differently from an ordinary ICMP timeout.",
+            "cosine_distance": 0.557353675365448
+          }
+        }
+      ],
+      "report": {
+        "problem_summary": "Is a default gateway configured?",
+        "confirmed_observations": [
+          {
+            "text": "Main IPv4 table: 1 entry, default route absent.",
+            "references": [
+              "E1"
+            ]
+          },
+          {
+            "text": "192.0.2.0/24 dev eth0",
+            "references": [
+              "E1"
+            ]
+          }
+        ],
+        "technical_interpretation": [
+          {
+            "text": "The operating system consults routing information when it sends an IP packet, and the default route is the broadest route, used when no more specific applicable destination prefix is selected.",
+            "references": [
+              "S1"
+            ]
+          }
+        ],
+        "likely_diagnosis": null,
+        "alternatives": [],
+        "next_steps": [],
+        "additional_information": [],
+        "limitations": [
+          "Configuration does not prove connectivity."
+        ],
+        "confidence": "moderate"
+      },
+      "decision": {
+        "action": "finish",
+        "reason": "The inspection was performed, and the available evidence does not confirm the presence of a default gateway.",
+        "tool": null,
+        "host": null,
+        "port": null,
+        "retrieve": false,
+        "information": null
+      },
+      "decision_error": null,
+      "original_report": {
+        "problem_summary": "Is a default gateway configured?",
+        "confirmed_observations": [
+          {
+            "text": "The routing table contains a route for 192.0.2.0/24 via eth0.",
+            "references": [
+              "E1"
+            ]
+          }
+        ],
+        "technical_interpretation": [
+          {
+            "text": "The operating system consults routing information when it sends an IP packet, and the default route is the broadest route, used when no more specific applicable destination prefix is selected.",
+            "references": [
+              "S1"
+            ]
+          }
+        ],
+        "likely_diagnosis": null,
+        "alternatives": [],
+        "next_steps": [],
+        "additional_information": [
+          "The provided routing table entry (192.0.2.0/24 via eth0) is a connected route, not explicitly a default route (which typically has a destination of 0.0.0.0/0).",
+          "The simulation result does not explicitly show a default route."
+        ],
+        "limitations": [
+          "Configuration does not prove connectivity."
+        ],
+        "confidence": "moderate"
+      },
+      "validation_status": "complete",
+      "validation_retryable": false,
+      "interface_coverage": null,
+      "route_coverage": [
+        {
+          "evidence_id": "E1",
+          "default_present": false,
+          "entries": [
+            "192.0.2.0/24 dev eth0"
+          ],
+          "presented": 1
+        }
+      ],
+      "citations": {
+        "valid": [
+          "E1",
+          "S1"
+        ],
+        "invalid": [],
+        "unsupported": [],
+        "note": "Reference checks establish label existence only. Review factual support separately."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observation": {
+        "tool": "get_routing_table",
+        "mode": "simulation",
+        "status": "ok",
+        "data": {
+          "routes": [
+            {
+              "dst": "192.0.2.0/24",
+              "dev": "eth0"
+            }
+          ]
+        },
+        "error": null,
+        "duration_ms": 0.0
+      },
+      "origin": "MCP diagnostic result"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "chunk": {
+        "rank": 1,
+        "id": "routing_troubleshooting:001:fe1aaa115577a444580c",
+        "source": "routing_troubleshooting.md",
+        "title": "Routing troubleshooting",
+        "section": "Route selection and connected networks",
+        "text": "Routing troubleshooting / Route selection and connected networks\n\nThe operating system consults routing information when it sends an IP packet. A route associates a destination prefix with an output path, often including an interface and gateway. Connected routes typically allow on-link communication with addresses inside a configured prefix. A router provides forwarding to other networks. The default route is the broadest route, used when no more specific applicable destination prefix is selected.  \nFor example, a machine with 192.0.2.10/24 may have a connected route to 192.0.2.0/24. A gateway at 192.0.2.1 can provide a path toward other networks. If the client has a default route via that gateway, traffic to 198.51.100.20 may be sent to the gateway unless another routing rule selects a different path. These are documentation addresses. Longer destination prefixes generally take precedence within the applicable routing table, while policy routing may select a different table.",
+        "cosine_distance": 0.43831318616867065
+      }
+    },
+    {
+      "id": "S2",
+      "chunk": {
+        "rank": 2,
+        "id": "routing_troubleshooting:002:d64ad0c52c1c61527790",
+        "source": "routing_troubleshooting.md",
+        "title": "Routing troubleshooting",
+        "section": "Route selection and connected networks",
+        "text": "Routing troubleshooting / Route selection and connected networks\n\nNetAssist reads the main IPv4 routing table. The presence of an entry is evidence about configured routing information at the time of inspection. It does not demonstrate that a packet was forwarded successfully. An authorized manual ip route get operation may reveal which path the kernel selects for one particular destination. See ip-route(8).",
+        "cosine_distance": 0.5560154914855957
+      }
+    },
+    {
+      "id": "S3",
+      "chunk": {
+        "rank": 3,
+        "id": "routing_troubleshooting:004:78dee2d9534b896c5e66",
+        "source": "routing_troubleshooting.md",
+        "title": "Routing troubleshooting",
+        "section": "Missing default gateway and external reachability",
+        "text": "Routing troubleshooting / Missing default gateway and external reachability\n\nInspecting reachability to an approved gateway can support the next-hop investigation, while comparing an approved remote address can isolate where symptoms differ. Remember that ICMP filtering can prevent responses even when a router forwards traffic. Treat an explicit no-route observation differently from an ordinary ICMP timeout.",
+        "cosine_distance": 0.557353675365448
+      }
+    }
+  ],
+  "evidence_maps": [
+    {
+      "E1": "E1"
+    }
+  ],
+  "source_maps": [
+    {
+      "S1": "S1",
+      "S2": "S2",
+      "S3": "S3"
+    }
+  ],
+  "diagnostic_findings": [
+    {
+      "findings": [
+        {
+          "text": "A default gateway is not configured.",
+          "references": [
+            "E1"
+          ]
+        }
+      ],
+      "unresolved": [],
+      "next_steps": []
+    }
+  ],
+  "knowledge_findings": [
+    {
+      "technical_findings": [
+        {
+          "text": "The presence of a route indicates configured routing information, but this does not confirm successful packet forwarding.",
+          "references": [
+            "S2"
+          ]
+        },
+        {
+          "text": "A default route serves as the broadest path selection mechanism, utilized when no more specific destination prefix matches.",
+          "references": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Routing decisions involve associating a destination prefix with an output path, which may include an interface and a gateway.",
+          "references": [
+            "S1"
+          ]
+        }
+      ],
+      "possible_explanations": [
+        {
+          "text": "The current routing configuration only shows a specific route for a local network segment, which does not inherently confirm the presence of a path for traffic destined outside of that segment.",
+          "references": [
+            "S1"
+          ]
+        }
+      ],
+      "alternatives": [],
+      "follow_up": [],
+      "limitations": []
+    }
+  ],
+  "trace": [
+    "planning entered",
+    "Troubleshooting planning started",
+    "LLM planning",
+    "Planning finished (complete)",
+    "diagnostic entered",
+    "Diagnostic Agent started",
+    "Discovered: get_routing_table",
+    "LLM tool round 1",
+    "get_routing_table: returned (E1)",
+    "tool round 2: full evidence 210 -> 210 bytes, estimated prompt 566 + 512 reserved / 4096",
+    "LLM tool round 2",
+    "diagnostic summary: full evidence 210 -> 210 bytes, estimated prompt 582 + 1024 reserved / 4096",
+    "LLM diagnostic summary",
+    "Diagnostic Agent finished (complete)",
+    "knowledge entered",
+    "Knowledge Agent started",
+    "Retrieved: S1=routing_troubleshooting:001:fe1aaa115577a444580c, S2=routing_troubleshooting:002:d64ad0c52c1c61527790, S3=routing_troubleshooting:004:78dee2d9534b896c5e66",
+    "knowledge interpretation: full evidence 210 -> 210 bytes, estimated prompt 1403 + 1024 reserved / 4096",
+    "LLM knowledge interpretation",
+    "Knowledge Agent finished (complete)",
+    "synthesis entered",
+    "Troubleshooting synthesis started",
+    "synthesis: full evidence 210 -> 210 bytes, estimated prompt 1910 + 1024 reserved / 4096",
+    "LLM synthesis",
+    "Synthesis finished (complete)",
+    "Supervisor proposal: action='finish' reason='The inspection was performed, and the available evidence does not confirm the presence of a default gateway.' tool=None host=None port=None retrieve=False information=None",
+    "Routing decision: finish. The inspection was performed, and the available evidence does not confirm the presence of a default gateway.",
+    "Workflow complete in 321.75s. The inspection was performed, and the available evidence does not confirm the presence of a default gateway."
+  ],
+  "errors": [],
+  "warnings": [],
+  "status": "complete",
+  "termination": "The inspection was performed, and the available evidence does not confirm the presence of a default gateway.",
+  "seconds": 321.75351687701186
+}

@@ -1,0 +1,99 @@
+{
+  "get_network_interfaces": {
+    "status": "ok",
+    "data": {
+      "interfaces": [
+        {
+          "ifname": "eth0",
+          "operstate": "UP",
+          "flags": [
+            "UP",
+            "LOWER_UP"
+          ],
+          "addr_info": [
+            {
+              "family": "inet",
+              "local": "192.0.2.10",
+              "prefixlen": 24
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "get_routing_table": {
+    "status": "ok",
+    "data": {
+      "routes": [
+        {
+          "dst": "192.0.2.0/24",
+          "dev": "eth0"
+        }
+      ]
+    }
+  },
+  "ping_host": {
+    "192.0.2.1": {
+      "status": "ok",
+      "data": {
+        "outcome": "reply"
+      }
+    },
+    "198.51.100.20": {
+      "status": "negative",
+      "data": {
+        "outcome": "no_route"
+      }
+    },
+    "example.com": {
+      "status": "ok",
+      "data": {
+        "outcome": "reply"
+      }
+    },
+    "192.0.2.25": {
+      "status": "ok",
+      "data": {
+        "outcome": "reply"
+      }
+    }
+  },
+  "resolve_hostname": {
+    "example.com": {
+      "status": "ok",
+      "data": {
+        "addresses": [
+          "192.0.2.25"
+        ],
+        "outcome": "resolved"
+      }
+    },
+    "missing.example.com": {
+      "status": "negative",
+      "data": {
+        "addresses": [],
+        "outcome": "nxdomain"
+      }
+    }
+  },
+  "get_dns_configuration": {
+    "status": "ok",
+    "data": {
+      "source": "fixture",
+      "nameservers": [
+        "192.0.2.53"
+      ]
+    }
+  },
+  "check_tcp_port": {
+    "example.com": {
+      "443": {
+        "status": "ok",
+        "data": {
+          "outcome": "connected",
+          "address": "192.0.2.25"
+        }
+      }
+    }
+  }
+}

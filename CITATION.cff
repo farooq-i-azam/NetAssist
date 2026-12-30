@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software using the metadata below. ChatGPT and Codex (OpenAI) were substantial AI-assisted development tools."
+title: "NetAssist: A Multi-Agent Network Inspection and Troubleshooting System"
+type: software
+version: 1.0.0
+repository-code: https://github.com/farooq-i-azam/NetAssist.git
+authors:
+  - given-names: Muhammad
+    family-names: Farooq-i-Azam
+license: Apache-2.0
+abstract: >-
+  NetAssist is a local teaching system for network inspection and troubleshooting.
+  Three specialized agents coordinate read-only diagnostics, technical retrieval
+  and evidence-based reporting. Students can inspect workflow decisions and
+  replay saved simulations through a command-line interface and Streamlit.
+keywords:
+  - multi-agent systems
+  - network troubleshooting
+  - model context protocol
+  - retrieval-augmented generation
+  - LangGraph
+  - engineering education
