@@ -2,6 +2,8 @@
 
 Run from the project root after [installation](INSTALL.md). Use the full synchronized Python environment. The first five steps need neither a model server nor a vector index. Simulation is the default.
 
+For the sequence of build tasks and checkpoints, see the [development roadmap](docs/DevelopmentRoadmap.md).
+
 ## 1. Start the saved-result viewer
 
 ```bash
@@ -66,4 +68,4 @@ The workflow plans, collects evidence, retrieves passages and synthesizes a repo
 
 ## 8. Run from Streamlit
 
-Keep the viewer from step 1 open or restart it with the same command. With Ollama and the index ready, choose **Service unavailable**, confirm **Simulation** and the two permitted tools, then select **Run investigation** once. Check the progress events and final status. If the server disconnects, preserve the result and consult [Troubleshooting](docs/Troubleshooting.md). Keep live records private.
+Keep the viewer from step 1 open or restart it with the same command. With Ollama and the index ready, select **Service unavailable** using the **Example request** control, confirm **Simulation** and the two permitted tools, then select **Run investigation** once. Check the progress events and final status. If the server disconnects, preserve the result and consult [Troubleshooting](docs/Troubleshooting.md). Keep live records private.

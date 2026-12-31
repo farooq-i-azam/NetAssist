@@ -1,8 +1,10 @@
 # NetAssist
 
-NetAssist is a local network troubleshooting laboratory for students of Multi-Agent Systems. It connects a diagnostic worker, a knowledge worker and a troubleshooting supervisor. Students can step through a real investigation, inspect each handoff and compare a model's proposed action with the action the software executed.
+NetAssist is an open-source multi-agent network inspection and troubleshooting system that serves as a practical case study in Multi-Agent Systems engineering. It demonstrates the incremental development of an agentic application, from conventional diagnostic functions to tool-using agents, retrieval-augmented generation, multi-agent orchestration, reliability mechanisms and an observable graphical interface.
 
-[Installation](INSTALL.md) · [Quick start](QUICKSTART.md) · [Teaching resources](teaching/README.md) · [Troubleshooting](docs/Troubleshooting.md)
+The reference implementation uses locally hosted large language models through Ollama, together with MCP, RAG, LangGraph and Streamlit. Students, researchers and developers can use NetAssist to study the complete development process, inspect agent interactions, evaluate generated reports and develop comparable multi-agent applications in other domains.
+
+[Installation](INSTALL.md) · [Quick start](QUICKSTART.md) · **[Development roadmap](docs/DevelopmentRoadmap.md)** · [Teaching resources](teaching/README.md) · [Troubleshooting](docs/Troubleshooting.md)
 
 ## Run locally
 
@@ -20,6 +22,12 @@ Open [localhost:8501](http://127.0.0.1:8501/) and import [the saved HTTPS invest
 
 To run a new investigation, prepare MiniLM and Chroma and start local Ollama with Gemma or Qwen. The [quick start](QUICKSTART.md) progresses from a single simulated diagnostic to a complete workflow.
 
+## Learn to Build a Multi-Agent System
+
+Follow the **[eleven-module development roadmap](docs/DevelopmentRoadmap.md)** to build a comparable application from scratch. Start with tested diagnostic functions and simulation. Expose them through MCP, add a tool-using agent, then build retrieval and compare answers with and without context. The later modules cover specialized agents, LangGraph routing, validation, Streamlit and evaluation.
+
+Each module gives a build task, source references and a checkpoint. The repository contains the finished implementation. The [nine labs](teaching/StudentLabGuide.md) let you examine its components, with optional local model exercises in Labs 2 and 3.
+
 ## What students can inspect
 
 - Six read-only diagnostic tools, five deterministic scenarios and explicit authorization for live targets.
@@ -35,6 +43,32 @@ To run a new investigation, prepare MiniLM and Chroma and start local Ollama wit
 ## Architecture
 
 The CLI and Streamlit invoke the same workflow. The Troubleshooting Agent plans and synthesizes. The Diagnostic Agent requests MCP checks. The Knowledge Agent retrieves passages from Chroma using all-MiniLM-L6-v2. Shared state links observations such as E1 to technical sources such as S1. Python enforces the tool scope, budgets and routing policy. Read the [architecture](docs/Architecture.md) and [scenario guide](docs/DemoScenarios.md).
+
+### System overview
+
+This diagram shows component relationships. The [compiled execution graph](docs/Architecture.md#execution) shows the actual node order, conditional edges and stopping paths.
+
+```mermaid
+flowchart LR
+    CLI[CLI] --> Graph[Shared LangGraph workflow]
+    UI[Streamlit] --> Graph
+    Graph --> Supervisor[Troubleshooting Agent]
+    Graph --> Diagnostic[Diagnostic Agent]
+    Graph --> Knowledge[Knowledge Agent]
+    Supervisor --> LLM[Shared LLMService]
+    Diagnostic --> LLM
+    Knowledge --> LLM
+    LLM --> Ollama[Local Ollama]
+    Diagnostic --> Client[MCP client]
+    Client -->|stdio| Server[MCP server]
+    Server --> Tools[Read-only diagnostic functions]
+    Knowledge --> Retriever[RAG retriever]
+    Retriever --> Encoder[MiniLM embedding model]
+    Retriever --> Index[Chroma index]
+    KB[Markdown knowledge base] --> Ingest[Offline ingestion]
+    Ingest --> Encoder
+    Ingest --> Index
+```
 
 ## Teaching and evaluation
 

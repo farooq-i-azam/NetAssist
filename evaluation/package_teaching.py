@@ -10,7 +10,7 @@ ARCHIVE = Path("NetAssist-v1.0.0.zip")
 ROOT = """README.md INSTALL.md QUICKSTART.md CONTRIBUTING.md LICENSE NOTICE CITATION.cff CHANGELOG.md
 .gitignore .env.example .python-version .streamlit/config.toml
 pyproject.toml uv.lock requirements-lock.txt cli.py config.py streamlit_app.py
-docs/Architecture.md docs/DemoScenarios.md docs/Evaluation.md docs/Troubleshooting.md docs/ThirdParty.md
+docs/Architecture.md docs/DevelopmentRoadmap.md docs/DemoScenarios.md docs/Evaluation.md docs/Troubleshooting.md docs/ThirdParty.md
 docs/diagrams/workflow.mmd docs/images/standard.png docs/images/evidence.png
 examples/__init__.py examples/README.md examples/mcp_agent_demo.py
 examples/mcp_agent_demo_dual_mode.py examples/rag_llm_demo.py
